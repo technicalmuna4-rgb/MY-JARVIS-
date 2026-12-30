@@ -1,0 +1,12 @@
+{
+  "name": "jarvis-netlify",
+  "private": true,
+  "description": "Jarvis deploy wrapper for Netlify — the real app is the repo root",
+  "scripts": {
+    "build": "cd ../.. && npm run build",
+    "dev": "cd ../.. && npm run dev"
+  },
+  "dependencies": {
+    "@netlify/plugin-nextjs": "^5.9.0"
+  }
+}

@@ -1,0 +1,40 @@
+====================================================
+  MERA JARVIS — FIX HO GAYA! Ye file PEHLE parho yaar
+====================================================
+
+Is zip mein 3 fixes lage hain:
+  1. Database ab Vercel pe /tmp mein chalega (crash nahi hoga)
+  2. vercel.json root pe aa gaya
+  3. Node version fix
+
+Ab ye karna hai (mobile se bhi ho jayega):
+
+STEP 1 — GitHub repo mein ye files daal do:
+  - Apni repo kholo: github.com → mera-jarvis
+  - "Add file" → "Upload files"
+  - Is zip ke ANDAR ke sab files/folders yahan upload karo
+    (index.html WALI purani repo mat rakhna — naya code ye hai)
+  - Note: zip khol ke "webapp" folder ke ANDAR ki cheezein upload karni hain,
+    khud "webapp" folder nahi
+
+STEP 2 — Vercel pe do env vars lagao:
+  - vercel.com → apna project → Settings → Environment Variables
+  - Key: GEMINI_API_KEY  Value: (teri Step 1 wali Gemini key)
+  - Key: GROQ_API_KEY    Value: (free key: console.groq.com se le lo — tez chalega)
+  - Dono optional hain, lekin inke baghair slow fallback chalega
+
+STEP 3 — Deploy:
+  - Vercel → Deployments → sab se upar wali → ⋮ → Redeploy
+  - 2-3 min mein LIVE!
+
+STEP 4 — Test:
+  - apna-link.vercel.app kholo
+  - /chat kholo, likho "salam" — jawab aana chahiye
+  - /talk pe mic button — Chrome mein bol sakte ho
+
+MASLE AAYEIN TO:
+  - Deployments → click → "Building" logs mein laal error copy kar ke
+    Kimi ko bhej dena
+
+Phone pe app jaisa chalana:
+  - Chrome mein site kholo → ⋮ menu → "Install app" / "Add to Home screen"
