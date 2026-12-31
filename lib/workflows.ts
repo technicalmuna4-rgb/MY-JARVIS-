@@ -164,6 +164,15 @@ export async function getWorkflow(id: string): Promise<Workflow | undefined> {
 /** Built-in starter templates offered in the builder. */
 export const WORKFLOW_TEMPLATES: Omit<Workflow, 'id' | 'created_at' | 'last_run'>[] = [
   {
+    name: 'AI Report',
+    description: 'An assistant creates a report from voice input and saves it to Files.',
+    trigger: 'voice', triggerDetail: 'Jarvis, create a report {{topic}}', enabled: true,
+    steps: [
+      { id: 's1', kind: 'agent', agent: 'assistant', prompt: 'Create a clear, well-structured report about: {{input}}', label: 'Create report' },
+      { id: 's2', kind: 'make', action: 'save_doc', prompt: '# AI Report\n\n{{input}}', label: 'Save report' },
+    ],
+  },
+  {
     name: 'Morning Brief',
     description: 'Weather + top news + a short plan for the day, saved as a note.',
     trigger: 'schedule', schedule: '0 8 * * *', enabled: true,
